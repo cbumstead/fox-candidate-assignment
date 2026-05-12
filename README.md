@@ -1,73 +1,49 @@
-# React + TypeScript + Vite
+# fox-candidate-assignment
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Vite frontend with a small Python exercise under `python/`.
 
-Currently, two official plugins are available:
+## Run the Vite app
+
+From the repository root:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Vite prints a local URL (by default [http://localhost:5173](http://localhost:5173)). Stop the server with `Ctrl+C`.
+
+Other useful scripts:
+
+- `pnpm build` — typecheck and production build to `dist/`
+- `pnpm preview` — serve the production build locally
+- `pnpm lint` — run ESLint
+
+If you use npm instead of pnpm: `npm install` and `npm run dev` (same script names).
+
+## Run the Python tests
+
+The tests live in `python/` and use [pytest](https://pytest.org/).
+
+```bash
+python3 -m pip install pytest
+cd python
+pytest
+```
+
+Run a single file: `pytest test_solutions.py`. For verbose output: `pytest -v`.
+
+---
+
+This project was bootstrapped with Vite’s React + TypeScript template. Official React plugins:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/)
 
 ## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The React Compiler is not enabled in this template because of its impact on dev and build performance. To add it, see the [React Compiler installation docs](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
+## ESLint
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Type-aware and React-specific ESLint rules can be layered on top of the current config; see the [typescript-eslint](https://typescript-eslint.io/getting-started/typed-linting) and [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react) documentation. Run `pnpm lint` to lint the TypeScript/React sources.
